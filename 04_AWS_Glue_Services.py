@@ -22,6 +22,37 @@ TABLE OF CONTENTS:
 ================================================================================
 """
 
+IAM Role - 
+Trust Policy (Who can assume this role?)
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Principal": {
+        "Service": "glue.amazonaws.com"
+      },
+      "Action": "sts:AssumeRole"
+    }
+  ]
+}
+
+Permission Policy (After assuming the role, what can they do?)
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Effect": "Allow",
+      "Action": [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:DeleteObject"
+      ],
+      "Resource": "arn:aws:s3:::my-company-data/*"
+    }
+  ]
+}
+
 import sys
 import boto3
 import json
