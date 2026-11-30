@@ -90,10 +90,10 @@ SELECT
     CASE WHEN salary >= 100000 THEN 'High'
          WHEN salary >= 50000  THEN 'Medium'
          ELSE 'Low' END                    AS salary_band,
-    IFF(status = 'Active', 1, 0)           AS is_active,
-    NVL(bonus, 0)                          AS bonus,
+    IFF(status = 'Active', 1, 0)           AS is_active,                --IFF(condition, value_if_true, value_if_false)
+    NVL(bonus, 0)                          AS bonus,                    --NVL(value, replacement)  NVL() replaces NULL with another value
     COALESCE(phone_number, 'No Phone')     AS phone_number,
-    NULLIF(commission, 0)                  AS commission
+    NULLIF(commission, 0)                  AS commission                --NULLIF(A, B) If A equals B, return NULL. Otherwise return A
 FROM employees;
 
 -- ============================================================================
