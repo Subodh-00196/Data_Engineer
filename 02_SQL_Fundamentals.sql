@@ -222,10 +222,10 @@ SELECT
     SUM(IFF(status = 'Active', 1, 0)) AS active_count
 FROM employees;
 
-/* MAX_BY / MIN_BY - value of one column at max/min of another */
+/* MAX_BY / MIN_BY - value of one column at max/min of another */  
 SELECT
     department,
-    MAX_BY(name, salary) AS top_earner,
+    MAX_BY(name, salary) AS top_earner,               -- MAX_BY(value_to_return, value_to_compare)
     MIN_BY(name, salary) AS lowest_earner
 FROM employees
 GROUP BY department;
