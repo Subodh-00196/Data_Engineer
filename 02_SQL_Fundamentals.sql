@@ -36,8 +36,7 @@ TABLE OF CONTENTS:
 -- ============================================================================
 
 /* Logical Execution Order:
-   FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> WINDOW -> QUALIFY -> SELECT
-        -> DISTINCT -> ORDER BY -> LIMIT */
+   FROM -> JOIN -> WHERE -> GROUP BY -> HAVING -> WINDOW -> QUALIFY -> SELECT -> DISTINCT -> ORDER BY -> LIMIT */
 
 -- Basic SELECT
 SELECT column1, column2 FROM table_name;
