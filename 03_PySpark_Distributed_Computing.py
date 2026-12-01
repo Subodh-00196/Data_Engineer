@@ -1230,7 +1230,24 @@ sessions = (df.withColumn("gap", F.col("event_ts").cast("long") - F.lag("event_t
               .withColumn("new_session", F.when(F.col("gap").isNull() | (F.col("gap") > 1800), 1).otherwise(0))
               .withColumn("session_id", F.sum("new_session").over(w_u.rowsBetween(Window.unboundedPreceding, 0))))
 ```
-
+# Q17.  Using MAX_BY() for Deduplication
+df_latest = (
+    df.groupBy("customer_id")
+    .agg(
+        F.max_by(
+            F.struct(
+                "name",
+                "city",
+                "updated_at"
+            ),
+            F.col("updated_at")
+        ).alias("latest_record")
+    )
+    .select(
+        "customer_id",
+        "latest_record.*"
+    )
+)
 ---
 
 ## 19. Quick Q&A
