@@ -468,7 +468,7 @@ FROM sales;
 /* Percent of total */
 SELECT
     department, name, salary,
-    RATIO_TO_REPORT(salary) OVER (PARTITION BY department) AS pct_of_dept
+    RATIO_TO_REPORT(salary) OVER (PARTITION BY department) AS pct_of_dept              -- What percentage of my group's total does this row contribute?
 FROM employees;
 
 /* NTILE - Divide into N buckets */
