@@ -8,4 +8,4 @@ One of the key areas I’ve worked on is ExtractGen, a metadata and configuratio
 I’ve also worked on Snowflake SQL query and job performance tuning, optimizing PySpark workloads, troubleshooting AWS Glue and Spark jobs, and building scalable solutions that can support multiple source systems and evolving business requirements.
 
 
-https://teams.microsoft.com/l/meetup-join/19%3ameeting_NGIxN2NkOTktYTZjOC00ODBkLWIwMjQtZGJlOGNjZmE4M2Vi%40thread.v2/0?context=%7b%22Tid%22%3a%22ff355289-721e-4dd7-a663-afec62ab9d54%22%2c%22Oid%22%3a%224102e142-781a-47ed-9732-dc8f1d156598%22%7d
+Since my current ₹15 LPA is 100% fixed and I have an ~11% appraisal coming up in March taking me to ₹16.65 LPA, I'm looking at ₹21–22 LPA fixed—which is roughly a 30% hike over my upcoming base. I'm definitely keen on the role, so let me know what works within the Level 9 band.
