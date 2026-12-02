@@ -844,3 +844,5 @@ finally:
 END OF AWS GLUE & SERVICES GUIDE
 ================================================================================
 """
+
+AWS Lake Formation is a data lake governance service. We use it to centrally manage and enforce permissions over data stored in S3 and metadata registered in the Glue Data Catalog
