@@ -21,6 +21,8 @@ Use `functions as F` instead of `from pyspark.sql.functions import *` – the wi
 | **Executors** | JVM processes on worker nodes; run tasks and cache data. Each has cores (parallel task slots) and memory |
 | **Task** | Work on **one partition** by one core |
 
+1 partition = 1 task, An executor can execute multiple tasks, depending primarily on how many CPU cores/task slots it has.
+
 **Job → Stage → Task**
 - An **action** (`count`, `collect`, `write`) triggers a **job**.
 - A job is split into **stages** at every **shuffle** boundary.
