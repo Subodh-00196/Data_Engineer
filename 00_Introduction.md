@@ -9,3 +9,4 @@ I’ve also worked on Snowflake SQL query and job performance tuning, optimizing
 
 
 Since my current ₹15 LPA is 100% fixed and I have an ~11% appraisal coming up in March taking me to ₹16.65 LPA, I'm looking at ₹21–22 LPA fixed—which is roughly a 30% hike over my upcoming base. I'm definitely keen on the role, so let me know what works within the Level 9 band.
+ really enjoyed the interview process and would love to work with Accenture. The current numbers don't quite work given my upcoming March appraisal, so I'll have to pass for now—but please keep my profile in mind if a role with a higher L9 band opens up in a few months.
