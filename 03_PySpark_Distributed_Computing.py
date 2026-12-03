@@ -21,7 +21,19 @@ Use `functions as F` instead of `from pyspark.sql.functions import *` – the wi
 | **Executors** | JVM processes on worker nodes; run tasks and cache data. Each has cores (parallel task slots) and memory |
 | **Task** | Work on **one partition** by one core |
 
-1 partition = 1 task that runs on 1 cores, An executor can execute multiple tasks, depending primarily on how many CPU cores/task slots it has.
+"""
+1 partition is processed by 1 task in a Spark stage.
+By default, 1 task typically uses 1 CPU core/task slot.
+An executor can run multiple tasks in parallel, depending on the number of CPU cores/task slots assigned to that executor.
+If 100 GB of data is distributed evenly across 200 partitions:
+100 GB / 200 ≈ 512 MB per partition
+With a G.2X worker, AWS provides 8 vCPUs and 32 GB memory.
+In a simplified example, if an executor has 8 usable Spark cores, it can run approximately 8 tasks in parallel when spark.task.cpus = 1.
+With 10 such executors, the theoretical parallelism would be:
+10 executors × 8 cores = 80 concurrent tasks
+Therefore, for 200 partitions → 200 tasks, with 80 task slots, the work would complete in roughly:
+200 / 80 = 2.5 → ~3 waves
+"""
 
 **Job → Stage → Task**
 - An **action** (`count`, `collect`, `write`) triggers a **job**.
