@@ -487,6 +487,8 @@ Rows with NULL join keys never match in a normal equi-join.
 | **Shuffle hash join** | Both large, one side's partitions fit in memory (or hint) | Shuffle, no sort |
 | Broadcast nested loop / Cartesian | Non-equi joins / cross joins | Can be very slow |
 
+"hash" means Spark builds an in-memory lookup structure (hash table) using the join key
+
 ```python
 large_df.join(F.broadcast(small_df), "id")                  # explicit hint (ignores the threshold)
 large_df.join(small_df.hint("shuffle_hash"), "id")          # other hints: merge, shuffle_replicate_nl
