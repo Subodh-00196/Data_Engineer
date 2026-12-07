@@ -840,3 +840,9 @@ def detokenize(token, token_vault):
 # ============================================================================
 # END OF PYTHON INTERVIEW GUIDE
 # ============================================================================
+
+14. Explain the difference between Deep Copy and Shallow Copy with an example.
+
+15. How do you handle exceptions in Python to prevent ETL pipeline failures?
+
+16. Write a Python function to remove duplicate values from a list while preserving the original order
