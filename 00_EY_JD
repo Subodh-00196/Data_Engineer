@@ -1,0 +1,53 @@
+Key Responsibilities
+
+The ideal candidate should have strong hands-on experience with AWS Glue, Amazon S3, Amazon Redshift, AWS Lambda, Python, SQL, and PySpark, along with expertise in modern data lakehouse architecture, ETL/ELT pipelines, data orchestration, and cloud-native data engineering.
+Experience supporting AI/ML and Generative AI workloads using Amazon SageMaker, Amazon Bedrock, and AWS-native data services will be an added advantage.
+Develop, optimize, and deploy scalable ETL/ELT pipelines using PySpark, SQL, and AWS services.
+Build and manage data lakehouse solutions leveraging AWS S3, Glue, Iceberg, and other AWS-native components.
+Migrate on premises ETL workloads to modern AWS-based architectures with a focus on performance, reliability, and cost efficiency.
+Implement metadata-driven ingestion frameworks and medallion/layered architecture (Bronze/Silver/Gold).
+Work on orchestration frameworks such as Astronomer (Airflow), AWS Step Functions, or AWS-managed workflows.
+Design and optimize Spark-based data processing jobs for high throughput.
+Follow data warehouse (DW) concepts and best practices for modeling and data integration.
+Collaborate with data analysts, data scientists, and BI engineers for seamless data delivery.
+Perform code reviews, troubleshoot issues, and ensure end-to-end data quality.
+(Optional) Leverage Databricks for PySpark, Delta Lake, Lakehouse, or workflow orchestration where applicable.
+ 
+
+Skills and Attributes for Success
+
+Design and develop scalable ETL/ELT pipelines using AWS Glue, Python, SQL, and PySpark.
+Build and manage cloud-based data lakes using Amazon S3.
+Develop data ingestion pipelines using AWS DMS, Amazon Kinesis, and AWS-native integration services.
+Implement data transformation and processing using Apache Spark and AWS Glue.
+Develop data warehousing solutions using Amazon Redshift.
+Optimize data processing performance, scalability, and cloud infrastructure costs.
+Design and implement modern data lakehouse architectures.
+Work with Apache Iceberg, Delta Lake, and Parquet data formats.
+Implement data partitioning, schema evolution, and data quality frameworks.
+Develop batch and streaming data pipelines.
+Implement data cataloging, metadata management, and governance using AWS Glue Data Catalog and AWS Lake Formation.
+4+ years of total IT experience with at least 2+ years in AWS-based data engineering.
+Strong hands-on experience in:
+PySpark, SQL, Python
+ETL pipeline development
+AWS services: S3, Glue, Lambda, Step Functions, CloudWatch
+Unix/Linux environments
+Iceberg table format
+Astronomer (Airflow) or other orchestration tools
+Experience with structured and semi structured data formats such as Parquet, JSON, CSV, XML.
+Understanding of data warehousing concepts, star/snowflake schemas, and dimensional modeling.
+Good knowledge of CI/CD, version control (GitHub, Azure DevOps, Jenkins).
+Strong analytical, troubleshooting, and problem solving skills.
+Ability to work independently and collaborate with stakeholders to deliver high quality solutions.
+(Optional but good to have) Experience working with Databricks, Delta Lake, or Unity Catalog.
+ 
+
+To Qualify, You Must Have
+
+Bachelor’s or Master’s degree in Computer Science, IT, or related field.
+4–8 years of industry experience in data engineering.
+Production-grade experience building and managing AWS data pipelines.
+Hands-on experience with Agile/Scrum delivery models.
+Strong communication and stakeholder management skills.
+Proactive, self driven approach with ownership of deliverables.
