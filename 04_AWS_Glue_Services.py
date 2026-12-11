@@ -962,3 +962,9 @@ mapped_dyf = ApplyMapping.apply(
 )
 
 mapped_dyf.printSchema()
+
+"""unionByName"""
+existing_df.unionByName(
+    new_df,
+    allowMissingColumns=True
+)
