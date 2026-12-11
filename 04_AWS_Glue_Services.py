@@ -939,3 +939,26 @@ dynamic_frame = glueContext.create_dynamic_frame.from_catalog(
 )
 
 df = dynamic_frame.toDF()
+
+"""Resolve Inconsistent Data Types Using resolveChoice()"""
+resolved_dyf = employee_dyf.resolveChoice(
+    specs=[
+        ("salary", "cast:double")
+    ]
+)
+
+resolved_dyf.printSchema()
+
+"""Standardize Schemas Using apply_mapping()"""
+from awsglue.transforms import ApplyMapping
+
+mapped_dyf = ApplyMapping.apply(
+    frame=resolved_dyf,
+    mappings=[
+        ("emp_id", "int", "employee_id", "long"),
+        ("name", "string", "employee_name", "string"),
+        ("salary", "double", "salary", "double")
+    ]
+)
+
+mapped_dyf.printSchema()
