@@ -846,3 +846,96 @@ END OF AWS GLUE & SERVICES GUIDE
 """
 
 AWS Lake Formation is a data lake governance service. We use it to centrally manage and enforce permissions over data stored in S3 and metadata registered in the Glue Data Catalog
+
+"""Create an AWS Glue Crawler Using Python Boto3"""
+Step 1: Create a Glue Database
+
+import boto3
+
+glue = boto3.client("glue", region_name="us-east-1")
+
+glue.create_database(
+    DatabaseInput={
+        "Name": "company_db",
+        "Description": "Employee data catalog"
+    }
+)
+
+Step 2: Create the Crawler
+import boto3
+
+glue = boto3.client("glue", region_name="us-east-1")
+
+glue.create_crawler(
+    Name="employee_crawler",
+
+    Role="arn:aws:iam::123456789012:role/GlueCrawlerRole",
+
+    DatabaseName="company_db",
+
+    Targets={
+        "S3Targets": [
+            {
+                "Path": "s3://company-data/raw/employees/"
+            }
+        ]
+    },
+
+    TablePrefix="raw_",
+
+    SchemaChangePolicy={
+        "UpdateBehavior": "UPDATE_IN_DATABASE",
+        "DeleteBehavior": "LOG"
+    }
+)
+
+Step 3: Start the Crawler
+glue.start_crawler(
+    Name="employee_crawler"
+)
+
+#To check its status
+response = glue.get_crawler(
+    Name="employee_crawler"
+)
+
+print(response["Crawler"]["State"])
+
+Step 4: Retrieve the Discovered Schema
+response = glue.get_table(
+    DatabaseName="company_db",
+    Name="raw_employees"
+)
+
+columns = response["Table"]["StorageDescriptor"]["Columns"]
+
+for column in columns:
+    print(column["Name"], column["Type"])
+
+"""Read the Catalog Table Using AWS Glue PySpark"""
+from pyspark.context import SparkContext
+from awsglue.context import GlueContext
+
+sc = SparkContext.getOrCreate()
+
+glueContext = GlueContext(sc)
+
+dynamic_frame = glueContext.create_dynamic_frame.from_catalog(
+    database="company_db",
+    table_name="raw_employees"
+)
+
+df = dynamic_frame.toDF()
+
+df.printSchema()
+
+df.show()
+
+"""Read a specific partition"""
+dynamic_frame = glueContext.create_dynamic_frame.from_catalog(
+    database="company_db",
+    table_name="raw_employees",
+    push_down_predicate="year='2026' and month='12'"
+)
+
+df = dynamic_frame.toDF()
