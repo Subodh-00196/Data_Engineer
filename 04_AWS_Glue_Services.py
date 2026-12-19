@@ -992,3 +992,57 @@ glue.create_crawler(
         "Grouping": {"TableGroupingPolicy": "CombineCompatibleSchemas"}
     })
 )
+
+""" DynamicFrame and ChoiceType """
+import sys
+from awsglue.context import GlueContext
+from awsglue.job import Job
+from awsglue.utils import getResolvedOptions
+from awsglue.transforms import ApplyMapping, ResolveChoice
+from pyspark.context import SparkContext
+from pyspark.sql import functions as F
+
+args = getResolvedOptions(sys.argv, ["JOB_NAME", "run_dt"])
+glueContext = GlueContext(SparkContext.getOrCreate())
+spark = glueContext.spark_session
+job = Job(glueContext); job.init(args["JOB_NAME"], args)
+
+# 1. Read raw – mixed v1 and v2 files
+raw = glueContext.create_dynamic_frame.from_options(
+    connection_type="s3",
+    connection_options={"paths": [f"s3://edl-landing/claims/run_dt={args['run_dt']}/"],
+                        "recurse": True},
+    format="json",
+    transformation_ctx="raw_claims"          # enables job bookmarks
+)
+raw.printSchema()   # place_of_service: choice (int, string)
+
+# 2. Resolve type conflicts deterministically
+resolved = raw.resolveChoice(specs=[
+    ("place_of_service", "cast:string"),      # incompatible change -> widen to string
+    ("claim_amt",        "cast:decimal"),     # int -> decimal
+])
+# Other strategies: "make_cols" (pos_int, pos_string), "make_struct", "project:string"
+
+# 3. Handle renames: coalesce old and new names into the canonical column
+df = resolved.toDF()
+cols = set(df.columns)
+df = df.withColumn(
+    "service_date",
+    F.coalesce(*[F.col(c) for c in ("service_date", "svc_dt") if c in cols]).cast("date")
+)
+
+# 4. Add missing columns (so v1 files still fit the v2 contract)
+expected = {
+    "claim_id": "string", "member_id": "string", "service_date": "date",
+    "claim_amt": "decimal(18,2)", "place_of_service": "string",
+    "telehealth_ind": "string", "diagnosis": "struct<code:string,seq:int,poa_ind:string>"
+}
+for c, t in expected.items():
+    if c not in df.columns:
+        df = df.withColumn(c, F.lit(None).cast(t))
+
+# 5. Keep unknown columns rather than dropping them silently
+unknown = [c for c in df.columns if c not in expected and c not in ("svc_dt",)]
+df = df.withColumn("_extra_cols", F.to_json(F.struct(*unknown)) if unknown else F.lit(None))
+df = df.select(*expected.keys(), "_extra_cols")
