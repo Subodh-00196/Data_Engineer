@@ -968,3 +968,27 @@ existing_df.unionByName(
     new_df,
     allowMissingColumns=True
 )
+
+""" Glue Crawler """
+import boto3, json
+glue = boto3.client("glue")
+
+glue.create_crawler(
+    Name="crawl_claims_landing",
+    Role="arn:aws:iam::123456789012:role/GlueCrawlerRole",
+    DatabaseName="edl_landing",
+    Targets={"S3Targets": [{"Path": "s3://edl-landing/claims/"}]},
+    SchemaChangePolicy={
+        "UpdateBehavior": "UPDATE_IN_DATABASE",   # or "LOG" = detect only, don't change catalog
+        "DeleteBehavior": "DEPRECATE_IN_DATABASE" # never hard-delete columns/tables in prod
+    },
+    RecrawlPolicy={"RecrawlBehavior": "CRAWL_NEW_FOLDERS_ONLY"},
+    Configuration=json.dumps({
+        "Version": 1.0,
+        "CrawlerOutput": {
+            "Partitions": {"AddOrUpdateBehavior": "InheritFromTable"},  # partitions follow table schema
+            "Tables":     {"AddOrUpdateBehavior": "MergeNewColumns"}    # add new cols, never drop
+        },
+        "Grouping": {"TableGroupingPolicy": "CombineCompatibleSchemas"}
+    })
+)
